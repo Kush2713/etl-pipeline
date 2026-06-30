@@ -1,0 +1,66 @@
+[2026-06-21T19:28:15.687+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: incremental_sales_etl.run_incremental_etl scheduled__2026-06-20T00:00:00+00:00 [queued]>
+[2026-06-21T19:28:15.693+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: incremental_sales_etl.run_incremental_etl scheduled__2026-06-20T00:00:00+00:00 [queued]>
+[2026-06-21T19:28:15.693+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-06-21T19:28:15.704+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): run_incremental_etl> on 2026-06-20 00:00:00+00:00
+[2026-06-21T19:28:15.710+0000] {standard_task_runner.py:60} INFO - Started process 76 to run task
+[2026-06-21T19:28:15.715+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'incremental_sales_etl', 'run_incremental_etl', 'scheduled__2026-06-20T00:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmpkz0f1l6l']
+[2026-06-21T19:28:15.718+0000] {standard_task_runner.py:88} INFO - Job 2: Subtask run_incremental_etl
+[2026-06-21T19:28:15.806+0000] {task_command.py:423} INFO - Running <TaskInstance: incremental_sales_etl.run_incremental_etl scheduled__2026-06-20T00:00:00+00:00 [running]> on host e5fd210f7aa6
+[2026-06-21T19:28:15.903+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='kushagra' AIRFLOW_CTX_DAG_ID='incremental_sales_etl' AIRFLOW_CTX_TASK_ID='run_incremental_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-06-20T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-20T00:00:00+00:00'
+[2026-06-21T19:28:15.909+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/project/etl_pipeline.py", line 8, in run_etl
+    conn = psycopg2.connect(
+  File "/home/airflow/.local/lib/python3.8/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+[2026-06-21T19:28:15.923+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=incremental_sales_etl, task_id=run_incremental_etl, execution_date=20260620T000000, start_date=20260621T192815, end_date=20260621T192815
+[2026-06-21T19:28:15.935+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 2 for task run_incremental_etl (connection to server at "localhost" (::1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+; 76)
+[2026-06-21T19:28:15.970+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-06-21T19:28:15.988+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-21T19:52:45.506+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: incremental_sales_etl.run_incremental_etl scheduled__2026-06-20T00:00:00+00:00 [queued]>
+[2026-06-21T19:52:45.512+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: incremental_sales_etl.run_incremental_etl scheduled__2026-06-20T00:00:00+00:00 [queued]>
+[2026-06-21T19:52:45.513+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-06-21T19:52:45.523+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): run_incremental_etl> on 2026-06-20 00:00:00+00:00
+[2026-06-21T19:52:45.528+0000] {standard_task_runner.py:60} INFO - Started process 106 to run task
+[2026-06-21T19:52:45.533+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'incremental_sales_etl', 'run_incremental_etl', 'scheduled__2026-06-20T00:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmp52le62qg']
+[2026-06-21T19:52:45.535+0000] {standard_task_runner.py:88} INFO - Job 2: Subtask run_incremental_etl
+[2026-06-21T19:52:45.598+0000] {task_command.py:423} INFO - Running <TaskInstance: incremental_sales_etl.run_incremental_etl scheduled__2026-06-20T00:00:00+00:00 [running]> on host c7702ac55f0a
+[2026-06-21T19:52:45.686+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='kushagra' AIRFLOW_CTX_DAG_ID='incremental_sales_etl' AIRFLOW_CTX_TASK_ID='run_incremental_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-06-20T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-20T00:00:00+00:00'
+[2026-06-21T19:52:45.706+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/project/etl_pipeline.py", line 24, in run_etl
+    cursor.execute("""
+  File "/home/airflow/.local/lib/python3.8/site-packages/psycopg2/extras.py", line 146, in execute
+    return super().execute(query, vars)
+psycopg2.errors.UndefinedTable: relation "analytics_db.sales_summary" does not exist
+LINE 3:         FROM analytics_db.sales_summary
+                     ^
+
+[2026-06-21T19:52:45.719+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=incremental_sales_etl, task_id=run_incremental_etl, execution_date=20260620T000000, start_date=20260621T195245, end_date=20260621T195245
+[2026-06-21T19:52:45.729+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 2 for task run_incremental_etl (relation "analytics_db.sales_summary" does not exist
+LINE 3:         FROM analytics_db.sales_summary
+                     ^
+; 106)
+[2026-06-21T19:52:45.746+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-06-21T19:52:45.764+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

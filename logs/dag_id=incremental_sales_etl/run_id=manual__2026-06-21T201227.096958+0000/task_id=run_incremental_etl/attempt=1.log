@@ -1,0 +1,29 @@
+[2026-06-21T20:12:31.000+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: incremental_sales_etl.run_incremental_etl manual__2026-06-21T20:12:27.096958+00:00 [queued]>
+[2026-06-21T20:12:31.007+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: incremental_sales_etl.run_incremental_etl manual__2026-06-21T20:12:27.096958+00:00 [queued]>
+[2026-06-21T20:12:31.007+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-06-21T20:12:31.019+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): run_incremental_etl> on 2026-06-21 20:12:27.096958+00:00
+[2026-06-21T20:12:31.022+0000] {standard_task_runner.py:60} INFO - Started process 308 to run task
+[2026-06-21T20:12:31.027+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'incremental_sales_etl', 'run_incremental_etl', 'manual__2026-06-21T20:12:27.096958+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmp66uea2en']
+[2026-06-21T20:12:31.030+0000] {standard_task_runner.py:88} INFO - Job 8: Subtask run_incremental_etl
+[2026-06-21T20:12:31.095+0000] {task_command.py:423} INFO - Running <TaskInstance: incremental_sales_etl.run_incremental_etl manual__2026-06-21T20:12:27.096958+00:00 [running]> on host c7702ac55f0a
+[2026-06-21T20:12:31.200+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='kushagra' AIRFLOW_CTX_DAG_ID='incremental_sales_etl' AIRFLOW_CTX_TASK_ID='run_incremental_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-06-21T20:12:27.096958+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-21T20:12:27.096958+00:00'
+[2026-06-21T20:12:31.227+0000] {logging_mixin.py:188} INFO - 
+Watermark: 2024-01-16
+[2026-06-21T20:12:31.227+0000] {logging_mixin.py:188} INFO - Loading orders after 2024-01-16
+[2026-06-21T20:12:31.230+0000] {logging_mixin.py:188} INFO - Extracted 1 new orders from source
+[2026-06-21T20:12:31.233+0000] {logging_mixin.py:188} INFO - Products Extracted: 3
+[2026-06-21T20:12:31.234+0000] {logging_mixin.py:188} INFO - 
+Transformed Records:
+[2026-06-21T20:12:31.234+0000] {logging_mixin.py:188} INFO - (8, 'Kushagra', 'Wireless Mouse', 'Electronics', 3, Decimal('25.99'), Decimal('77.97'), datetime.date(2024, 1, 20), '2024-01', 'completed')
+[2026-06-21T20:12:31.239+0000] {logging_mixin.py:188} INFO - 
+===== ETL SUMMARY =====
+[2026-06-21T20:12:31.240+0000] {logging_mixin.py:188} INFO - Watermark          : 2024-01-16
+[2026-06-21T20:12:31.240+0000] {logging_mixin.py:188} INFO - Orders Extracted   : 1
+[2026-06-21T20:12:31.241+0000] {logging_mixin.py:188} INFO - Products Extracted : 3
+[2026-06-21T20:12:31.241+0000] {logging_mixin.py:188} INFO - Rows Skipped       : 0
+[2026-06-21T20:12:31.241+0000] {logging_mixin.py:188} INFO - Rows Loaded        : 1
+[2026-06-21T20:12:31.242+0000] {logging_mixin.py:188} INFO - =======================
+[2026-06-21T20:12:31.242+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-06-21T20:12:31.258+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=incremental_sales_etl, task_id=run_incremental_etl, execution_date=20260621T201227, start_date=20260621T201231, end_date=20260621T201231
+[2026-06-21T20:12:31.281+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-06-21T20:12:31.302+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
